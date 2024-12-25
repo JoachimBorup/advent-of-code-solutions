@@ -31,7 +31,7 @@ for out, (a, op, b) in gates.items():
         wrong_wires.add(out)
 
     # XOR gates must have inputs from x and y wires, or output to z wires
-    if op == 'XOR' and all(w[0] not in ['x', 'y', 'z'] for w in [out, a, b]):
+    if op == 'XOR' and not {'x', 'y'} & {a[0], b[0]} and not out.startswith('z'):
         wrong_wires.add(out)
 
     # Wires from AND gates are only used in OR gates
